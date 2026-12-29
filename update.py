@@ -38,7 +38,8 @@ def text(x, y, s, size=16, fill="#e8fff1", extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{s}</text>'
 
 
-def save(name, w, h, *parts):
+def save(name, w, h, *parts, arrow=GREEN):
+    parts += (text(w - 30, 30, "↗", 18, arrow, BOLD),)  # marks the tile as a link
     # 5px of margin on every side makes the gaps between tiles in the README.
     (out / f"{name}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w + 10}" height="{h + 10}" viewBox="-5 -5 {w + 10} {h + 10}" '
@@ -53,7 +54,7 @@ save("hello", 550, 150, box(550, 150),
      text(146, 104, "Rust · Minecraft internals · client mods", 15, DIM))
 save("followers", 280, 150, box(280, 150, GREEN, GREEN),
      text(24, 78, f'{user["followers"]["totalCount"]:,}', 48, "#04210f", BOLD),
-     text(24, 110, "followers", 16, "#04210f"))
+     text(24, 110, "followers", 16, "#04210f"), arrow="#04210f")
 
 peak = max(max(weeks), 1) ** 0.5
 step = 784 / len(weeks)
@@ -73,11 +74,11 @@ save("horizon", 550, 150,
      box(550, 150, "url(#o)", "#d9622b"),
      text(28, 56, stars(data["horizon"]["stargazerCount"]), 40, extra=BOLD),
      text(28, 94, "horizon", 20, extra=BOLD),
-     text(28, 122, "Minecraft, rewritten from scratch in Rust", 15))
+     text(28, 122, "Minecraft, rewritten from scratch in Rust", 15), arrow="#e8fff1")
 save("v5", 280, 150, box(280, 150),
      text(24, 56, stars(data["v5"]["stargazerCount"]), 40, GREEN, BOLD),
      text(24, 94, "V5", 20, extra=BOLD),
-     text(24, 122, "rdbt.top ↗", 15, GREEN))
+     text(24, 122, "rdbt.top", 15, GREEN))
 
 # 850 units across, like the other rows: 283 + 284 + 283.
 for name, w, key, label in [
